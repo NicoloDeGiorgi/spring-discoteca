@@ -1,0 +1,96 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:insert="~{fragments/fragments :: head}"></head>
+
+<body class="bg-dark text-white">
+
+	<header th:insert="~{fragments/navbar :: navbar('eventi/create')}"></header>
+
+	<main class="container py-5">
+		<div class="row justify-content-center">
+			<div class="col-lg-6">
+
+				<div class="card text-white bg-dark border-0 shadow-lg rounded-4">
+					<div class="card-body p-4">
+
+						<h2 class="fw-bold text-center mb-4">
+							🎉 Crea Nuovo Evento
+						</h2>
+
+						<hr class="border-secondary">
+
+						<form th:object="${evento}" th:action="@{/eventi/create}" method="post">
+
+							<!-- Errori validazione -->
+							<th:block th:if="${#fields.hasErrors()}">
+								<ul class="alert alert-danger">
+									<li th:each="err : ${#fields.allErrors()}" th:text="${err}"></li>
+								</ul>
+							</th:block>
+
+							<div class="mb-3">
+								🏷️ <label for="nomeEvento" class="form-label"><strong>Nome Evento:</strong></label>
+								<input type="text" class="form-control" id="nomeEvento" th:field="*{nomeEvento}"
+									required>
+							</div>
+
+							<div class="mb-3">
+								🎨 <label for="temaEvento" class="form-label"><strong>Tema Evento:</strong></label>
+								<input type="text" class="form-control" id="temaEvento" th:field="*{temaEvento}"
+									required>
+							</div>
+
+							<div class="mb-3">
+								📅 <label for="dataEvento" class="form-label"><strong>Data Evento:</strong></label>
+								<input type="date" class="form-control" id="dataEvento" th:field="*{dataEvento}"
+									required>
+							</div>
+
+							<div class="mb-3">
+								📝 <label for="descizioneEvento" class="form-label"><strong>Descrizione
+										Evento:</strong></label>
+								<textarea class="form-control" id="descizioneEvento" th:field="*{descizioneEvento}"
+									rows="3" required></textarea>
+							</div>
+
+							<div class="mb-3">
+							    ✅ <label for="attivo" class="form-label"><strong>L'evento è attivo?</strong></label>
+							    <select class="form-select" id="attivo" th:field="*{attivo}" required>
+							        <option value="true">Sì</option>
+							        <option value="false">No</option>
+							    </select>
+							</div>
+							<div class="mb-3">
+							    👤 <label for="prenotazione" class="form-label"><strong>Prenotazione a nome di:</strong></label>
+							    <select class="form-select" name="prenotazione.id" id="prenotazione" required>
+							        <option value="">-- Seleziona prenotazione --</option>
+							        <option th:each="p : ${prenotazioni}"
+							                th:value="${p.id}"
+							                th:text="${p.nomeCliente}"></option>
+							    </select>
+							</div>
+							</div>
+
+							<div class="d-flex justify-content-center mt-4 gap-2">
+								<input type="submit" class="btn btn-success rounded-pill px-4" value="CREA">
+								<input type="reset" class="btn btn-danger rounded-pill px-4" value="RESETTA">
+								<a th:href="@{/eventi}" class="btn btn-outline-light rounded-pill px-4">← Torna alla
+									lista</a>
+							</div>
+
+						</form>
+
+					</div>
+				</div>
+
+			</div>
+		</div>
+	</main>
+
+	<footer th:replace="~{fragments/fragments :: footer}"></footer>
+	<th:block th:replace="~{fragments/fragments :: scripts}"></th:block>
+
+</body>
+
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:insert="~{fragments/fragments :: head}">
+</head>
+
+<body class="bg-dark text-white">
+
+	<header th:insert="~{fragments/navbar :: navbar('prenotazioni')}"></header>
+
+	<main class="container py-5">
+
+		<div class="card bg-dark border-0 shadow-lg rounded-4">
+			<div class="card-body p-4">
+
+				<th:block th:if="${prenotazioni != null and prenotazioni.size() > 0}">
+
+					<div class="d-flex justify-content-between align-items-center mb-4">
+
+						<h2 class="fw-bold text-uppercase m-0">
+							Lista Prenotazioni
+						</h2>
+
+						<th:block>
+							<a th:href="@{/prenotazioni/create}" class="btn btn-primary rounded-pill px-4">
+								➕ Nuova Prenotazione
+							</a>
+						</th:block>
+
+					</div>
+
+					<div class="table-responsive">
+
+						<table class="table table-dark table-hover align-middle mb-0">
+
+							<thead class="border-bottom border-secondary">
+								<tr class="text-uppercase small text-muted">
+									<th>#</th>
+									<th>Nome</th>
+									<th>Telefono</th>
+									<th>Persone</th>
+									<th>Creazione</th>
+									<th>Stato</th>
+									<th>Tavoli</th>
+									<th class="text-end">Azioni</th>
+								</tr>
+							</thead>
+
+							<tbody>
+
+								<tr th:each="prenotazione : ${prenotazioni}">
+
+									<td>
+										<span class="badge bg-secondary" th:text="${prenotazione.id}"></span>
+									</td>
+									<!-- Nome -->
+									<td class="fw-semibold" th:text="${prenotazione.nomeCliente}">
+									</td>
+									<!-- Telefono -->
+									<td th:text="${prenotazione.telefonoCliente}"></td>
+									<!-- Persone -->
+									<td>
+										<span class="badge bg-info text-dark" th:text="${prenotazione.numeroPersone}">
+										</span>
+									</td>
+									<!-- Creazione -->
+
+									<td th:text="${prenotazione.createdAt}">
+									</td>
+									<!--Stato -->
+									<td th:text="${prenotazione.state}">
+									</td>
+									<td>
+										<!--Tavolo -->
+										<span th:each="tavolo : ${prenotazione.tavoli}" th:text="${tavolo.zonaEvento}"
+											class="badge bg-info text-dark me-1"></span>
+									</td>
+
+									<td class="text-end">
+
+										<div class="btn-group">
+
+											<!-- Apri -->
+											<a th:href="@{/prenotazioni/{id}(id=${prenotazione.id})}"
+												class="btn btn-outline-primary btn-sm">
+												📂
+											</a>
+
+											<!-- Modifica -->
+											<a th:href="@{/prenotazioni/edit/{id}(id=${prenotazione.id})}"
+												class="btn btn-outline-success btn-sm">
+												✏️
+											</a>
+
+											<!-- Bottone che apre la modale -->
+											<button type="button" class="btn btn-outline-danger btn-sm"
+												data-bs-toggle="modal"
+												th:attr="data-bs-target='#delete-modal-' + ${prenotazione.id}">
+												🗑️
+											</button>
+
+										</div>
+
+										<!-- Modal delete -->
+										<div class="modal fade" th:id="'delete-modal-' + ${prenotazione.id}"
+											data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1">
+
+											<div class="modal-dialog">
+												<div class="modal-content">
+
+													<div class="modal-header">
+														<h5 class="modal-title text-black ">Conferma eliminazione</h5>
+														<button type="button" class="btn-close"
+															data-bs-dismiss="modal"></button>
+													</div>
+
+													<div class="modal-body text-danger text-center">
+														Sei sicuro di voler eliminare la prenotazione
+														<strong th:text="${prenotazione.nomeCliente}"></strong>?
+													</div>
+
+													<div class="modal-footer">
+														<button type="button" class="btn btn-secondary"
+															data-bs-dismiss="modal">
+															Annulla
+														</button>
+
+														<form
+															th:action="@{/prenotazioni/delete/{id}(id=${prenotazione.id})}"
+															method="post">
+															<button type="submit" class="btn btn-danger">
+																Elimina
+															</button>
+														</form>
+													</div>
+
+												</div>
+											</div>
+
+										</div>
+
+									</td>
+
+								</tr>
+
+							</tbody>
+						</table>
+
+					</div>
+
+				</th:block>
+
+				<th:block th:unless="${prenotazioni != null and prenotazioni.size() > 0}">
+					<div class="text-center text-white py-5">
+						<h4>Nessuna prenotazione disponibile</h4>
+					</div>
+				</th:block>
+
+			</div>
+		</div>
+
+	</main>
+
+	<footer th:replace="~{fragments/fragments :: footer}"></footer>
+	<th:block th:replace="~{fragments/fragments :: scripts}"></th:block>
+</body>
+
+</html>

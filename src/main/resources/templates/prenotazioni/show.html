@@ -1,0 +1,85 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:insert="~{fragments/fragments :: head}"></head>
+
+<body class="bg-dark text-white">
+
+	<header th:insert="~{fragments/navbar :: navbar('prenotazioni')}"></header>
+
+	<main class="container py-5">
+
+		<div class="row justify-content-center">
+			<div class="col-lg-6">
+
+				<div class="card text-white bg-dark border-0 shadow-lg rounded-4">
+
+					<div class="card-body p-4">
+
+						<h2 class="fw-bold text-center mb-4">
+							📅 Dettaglio Prenotazione
+						</h2>
+
+						<div class="mb-3">
+							<span class="badge bg-danger fs-6">
+								ID Prenotazione: [[ *{id} ]]
+							</span>
+						</div>
+
+						<hr class="border-secondary">
+
+						<p class="fs-5">
+							👤 <strong>Nome:</strong>
+							<span th:text="${prenotazione.nomeCliente}"></span>
+						</p>
+
+						<p class="fs-5">
+							📞 <strong>Telefono:</strong>
+							<span th:text="${prenotazione.telefonoCliente}"></span>
+						</p>
+
+						<p class="fs-5">
+							👥 <strong>Persone:</strong>
+							<span class="badge bg-info text-dark" th:text="${prenotazione.numeroPersone}">
+							</span>
+						</p>
+
+						<p>
+							👥 <strong>Tavoli Prenotati:</strong>
+							<span th:each="tavolo : ${prenotazione.tavoli}" class="d-block mb-1">
+								<span th:text="'Tavolo ' + tavolo.numeroTavolo + 
+					                       ' | Capienza: ' + tavolo.capienzaTavolo + 
+					                       ' | Prezzo: €' + tavolo.prezzoTavolo + 
+					                       ' | Zona: ' + tavolo.zonaEvento + 
+					                       (tavolo.disponibile ? ' | Disponibile' : ' | Occupato')"></span>
+							</span>
+						</p>
+
+						<p>
+							📅 <strong>Creata il:</strong>
+							<span th:text="${prenotazione.createdAt}"></span>
+						</p>
+
+						<div class="d-flex justify-content-center mt-4">
+
+							<a th:href="@{/prenotazioni}" class="btn btn-outline-light rounded-pill px-4">
+								← Torna alla lista
+							</a>
+
+						</div>
+
+					</div>
+
+				</div>
+
+			</div>
+		</div>
+
+	</main>
+
+	<footer th:replace="~{fragments/fragments :: footer}"></footer>
+	<th:block th:replace="~{fragments/fragments :: scripts}"></th:block>
+
+</body>
+
+</html>

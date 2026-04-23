@@ -1,0 +1,91 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:insert="~{fragments/fragments :: head}"></head>
+
+<body class="bg-dark text-white">
+
+<header th:insert="~{fragments/navbar :: navbar('prenotazioni')}"></header>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="card text-white bg-dark border-0 shadow-lg rounded-4">
+
+                <div class="card-body p-4">
+
+                    <h2 class="fw-bold text-center mb-4">
+                        ✏️ Modifica Prenotazione
+                    </h2>
+
+                    <div class="mb-3">
+                        <span class="badge bg-danger fs-6">
+                            ID Prenotazione: [[ *{id} ]]
+                        </span>
+                    </div>
+
+                    <hr class="border-secondary">
+
+                    <!-- Form modifica -->
+                    <form id="prenotazione-form" th:object="${prenotazione}"
+                          th:action="@{/prenotazioni/edit/{id}(id=${prenotazione.id})}" method="post">
+
+                        <!-- Errori validazione -->
+                        <th:block th:if="${#fields.hasErrors()}">
+                            <ul class="alert alert-danger">
+                                <li th:each="err : ${#fields.allErrors()}" th:text="${err}"></li>
+                            </ul>
+                        </th:block>
+
+                        <div class="mb-3">
+                            👤 <label for="nomeCliente" class="form-label"><strong>Nome Cliente:</strong></label>
+                            <input type="text" class="form-control" id="nomeCliente" th:field="*{nomeCliente}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            📞 <label for="telefonoCliente" class="form-label"><strong>Telefono Cliente:</strong></label>
+                            <input type="text" class="form-control" id="telefonoCliente" th:field="*{telefonoCliente}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            👥 <label for="numeroPersone" class="form-label"><strong>N° di persone:</strong></label>
+                            <input type="number" class="form-control" id="numeroPersone" th:field="*{numeroPersone}" min="1" required>
+                        </div>
+
+                        <div class="mb-3">
+                            📅 <label for="createdAt" class="form-label"><strong>Data prenotazione:</strong></label>
+                            <input type="date" class="form-control" id="createdAt" th:field="*{createdAt}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            🏷️ <label for="state" class="form-label"><strong>Stato:</strong></label>
+                            <select class="form-select" id="state" th:field="*{state}" required>
+                                <option th:each="s : ${T(org.lesson.discoteca.model.StatoPrenotazione).values()}"
+                                        th:value="${s}" th:text="${s.label}"></option>
+                            </select>
+                        </div>
+
+                        <!-- Bottoni -->
+                        <div class="d-flex justify-content-center mt-4 gap-2">
+                            <input type="submit" class="btn btn-success rounded-pill px-4" value="CONFERMA">
+                            <input type="reset" class="btn btn-danger rounded-pill px-4" value="RESETTA I CAMPI">
+                            <a th:href="@{/prenotazioni}" class="btn btn-outline-light rounded-pill px-4">
+                                ← Torna alla lista
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div> <!-- card-body -->
+            </div> <!-- card -->
+
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/fragments :: footer}"></footer>
+<th:block th:replace="~{fragments/fragments :: scripts}"></th:block>
+
+</body>
+</html>

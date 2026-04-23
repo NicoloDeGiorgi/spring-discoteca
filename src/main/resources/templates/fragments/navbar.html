@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<body>
+	<header>
+		<nav th:fragment="navbar(route)" class="navbar navbar-expand-md navbar-light bg-light">
+			<div class="container">
+
+				<!-- Logo + Brand -->
+				<div class="navbar-brand d-flex align-items-center" th:href="@{/}">
+				   <img src="/images/logodiscoteca.png" alt="Logo" width="60" height="60" class="me-3">
+					DISCODEGAS
+				</div>
+
+				<!-- Bottone hamburger -->
+				<button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+					data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent"
+					aria-expanded="false" aria-label="Toggle navigation">
+					<span class="navbar-toggler-icon"></span>
+				</button>
+
+				<!-- Menu collapsabile -->
+				<div class="collapse navbar-collapse" id="navbarSupportedContent">
+					<ul class="navbar-nav me-auto mb-2 mb-md-0">
+
+						<li class="nav-item">
+							<a class="nav-link" th:href="@{/}"
+								th:classappend="${route == 'home' ? ' active' : ''}">HOME</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link" th:href="@{/eventi}"
+								th:classappend="${route == 'eventi' ? ' active' : ''}">EVENTI</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link" th:href="@{/prenotazioni}"
+								th:classappend="${route == 'prenotazioni' ? ' active' : ''}">PRENOTAZIONI</a>
+						</li>
+
+						<li class="nav-item">
+							<a class="nav-link" th:href="@{/tavoli}"
+								th:classappend="${route == 'tavoli' ? ' active' : ''}">TAVOLI</a>
+						</li>
+
+					</ul>
+					<!-- 
+									<div>
+										<span class="fw-bold fs-3"  sec:authentication ="name"></span>
+										-Utente Loggato <span sec:authentication="principal.authorities" ></span>
+									</div> -->
+
+
+				</div>
+			</div>
+		</nav>
+	</header>
+</body>
+
+
+
+
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE HTML>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head th:insert="~{fragments/fragments :: head}"></head>
+
+<body class="bg-dark text-white">
+
+<header th:insert="~{fragments/navbar :: navbar('tavoli')}"></header>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+
+            <div class="card text-white bg-dark border-0 shadow-lg rounded-4">
+
+                <div class="card-body p-4">
+
+                    <h2 class="fw-bold text-center mb-4">
+                        ✏️ Modifica tavolo
+                    </h2>
+
+                    <div class="mb-3">
+                        <span class="badge bg-danger fs-6">
+                            ID tavolo: [[ *{id} ]]
+                        </span>
+                    </div>
+
+                    <hr class="border-secondary">
+
+                    <!-- Form modifica -->
+                    <form id="tavolo-form" th:object="${tavolo}"
+                          th:action="@{/tavoli/edit/{id}(id=${tavolo.id})}" method="post">
+
+                        <!-- Errori validazione -->
+                        <th:block th:if="${#fields.hasErrors()}">
+                            <ul class="alert alert-danger">
+                                <li th:each="err : ${#fields.allErrors()}" th:text="${err}"></li>
+                            </ul>
+                        </th:block>
+
+                        <div class="mb-3">
+                             🔢  <label for="nomeCliente" class="form-label"><strong>Numero tavolo:</strong></label>
+                            <input type="number" class="form-control" id="numeroTavolo" th:field="*{numeroTavolo}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            🪑 <label for="telefonoCliente" class="form-label"><strong> Capienza: </strong></label>
+                            <input type="number" class="form-control" id="capienzaTavolo" th:field="*{capienzaTavolo}" required>
+                        </div>
+
+                        <div class="mb-3">
+                            🔖 <label for="numeroPersone" class="form-label"><strong>Disponibilità:</strong></label>
+                            <input type="text" class="form-control" id="disponibile" th:field="*{disponibile}" min="1" required>
+                        </div>
+
+                    
+                        <!-- Bottoni -->
+                        <div class="d-flex justify-content-center mt-4 gap-2">
+                            <input type="submit" class="btn btn-success rounded-pill px-4" value="CONFERMA">
+                            <input type="reset" class="btn btn-danger rounded-pill px-4" value="RESETTA I CAMPI">
+                            <a th:href="@{/tavoli}" class="btn btn-outline-light rounded-pill px-4">
+                                ← Torna alla lista
+                            </a>
+                        </div>
+
+                    </form>
+
+                </div> <!-- card-body -->
+            </div> <!-- card -->
+
+        </div>
+    </div>
+</main>
+
+<footer th:replace="~{fragments/fragments :: footer}"></footer>
+<th:block th:replace="~{fragments/fragments :: scripts}"></th:block>
+
+</body>
+</html>
